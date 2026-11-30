@@ -29,8 +29,8 @@ Year 1 answers both for one London district. Year 2 applies the same method to H
 |---|------|--------------|
 | 0 | **Today** | A city that throws heat away. 3D buildings across Islington, central London. |
 | 1 | **Q1 · Find the heat from above** | Three passes over the aerial image: every roof in view, then roofs over 1,000 m², then the sites already known to reject heat, matched to their roof, with the city's own estimate of how much. Click a pass to step through. |
-| 2 | **Q1 · How much, and how sure** | Public buildings of the kind that hold energy certificates, used to test demand estimates, and Gate G1 at month 6. |
-| 3 | **Q1 · The heat beneath the streets** | Buildings fade, Underground lines and stations show, and a cross-section explains what sits below the street: heated basements, tunnels, a vent shaft and a borehole. |
+| 2 | **Q1 · How much, and how sure** | A column at each site for the city's own estimate of its heat, with the stated range on top and the confidence the GLA attaches to it, and their sum for the sites in view. The project's first gate replaces these ranges with tested intervals. |
+| 3 | **Q1 · The heat beneath the streets** | Buildings fade, Underground lines and stations show beside the heat networks already running, and a numbered cross-section explains what sits below the street: a heated basement, tunnels, the vent shaft Bunhill 2 uses, a borehole and a network pipe. |
 | 4 | **Q2 · Which heat is worth harnessing** | A live ranking. Drag the *reach* slider: buildings within reach of a source light up, sources re-rank, and sources with too little demand in reach are ruled out and stay dark. |
 | 5 | **Year 2 · Hong Kong** | Same method, reversed: rank hotels and hospitals that could reuse rejected heat for hot water. |
 | 6 | **The plan** | The kind of answer the project delivers, on the map, beside a 24-month plan with three gates and what comes out at each. |
