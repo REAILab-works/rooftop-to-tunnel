@@ -47,7 +47,7 @@ h3{font:600 10.5px var(--mono);letter-spacing:.18em;color:var(--amber);margin:0 
 <div id="hero"><div id="wp"></div><h1 id="ttl"></h1><div class="rule"></div><div id="desc"></div></div>
 <div id="side"><div id="kpi"></div><div id="more"></div></div>
 <div id="credit">Imagery © Esri, Maxar · Map © OpenStreetMap, OpenFreeMap · Heat sites and networks: GLA London Heat Map</div>
-<div id="cards"></div><div id="err">The map needs an internet connection to load.</div>
+<div id="cards"></div><div id="err">Still loading the map. If it does not appear, check the connection and refresh.</div>
 <script>/**
  * MapLibre GL JS
  * @license 3-Clause BSD. Full text of license: https://github.com/maplibre/maplibre-gl-js/blob/v4.7.1/LICENSE.txt
@@ -228,9 +228,9 @@ function frame(t){requestAnimationFrame(frame);if(!ready||document.hidden)return
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>go(+c.dataset.i));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 go(0);setTimeout(()=>{$('hint').style.opacity=0},9000);
-try{const tm=setTimeout(()=>{if(!ready)$('err').style.display='block'},15000);
+try{const tm=setTimeout(()=>{if(!ready)$('err').style.display='block'},45000);
  map=new maplibregl.Map({container:'map',style:STYLE,center:LON,...S[0].cam,maxPitch:80,attributionControl:false,antialias:true});
- map.on('load',()=>{clearTimeout(tm);ready=true;putHN();const hz=()=>{$('haze').style.opacity=Math.max(0,Math.min(1,(map.getPitch()-64)/8))};map.on('pitch',hz);hz();
+ map.on('load',()=>{clearTimeout(tm);$('err').style.display='none';ready=true;putHN();const hz=()=>{$('haze').style.opacity=Math.max(0,Math.min(1,(map.getPitch()-64)/8))};map.on('pitch',hz);hz();
   ['mousedown','wheel','touchstart'].forEach(ev=>map.getCanvas().addEventListener(ev,()=>pause(6000),{passive:true}));go(cur);requestAnimationFrame(frame)});
 }catch(e){$('err').style.display='block';$('err').textContent='Map could not start: '+e.message}
 </script></body></html>
