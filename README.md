@@ -82,8 +82,6 @@ Supermarkets are the only source type shown, because the map tiles carry them re
 |--------|--------|
 | 38 % of London's heat demand could come from secondary heat via heat networks | Greater London Authority, *London's Zero Carbon Energy Resource: Secondary Heat*, 2013 |
 | 50–75 % of a London district's gas demand could be supported by shallow geothermal energy | Bidarmaghz, Choudhary et al., 2021 |
-| 31 % of Hong Kong's electricity goes to air conditioning | EMSD, Hong Kong Energy End-use Data, 2017 data year |
-| 462 MW Kai Tak District Cooling System | EMSD |
 
 ---
 
