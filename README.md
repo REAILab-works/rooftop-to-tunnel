@@ -27,13 +27,13 @@ Year 1 answers both for one London district. Year 2 applies the same method to H
 
 | # | Step | What you see |
 |---|------|--------------|
-| 0 | **Today** | A city that throws heat away. 3D buildings rise across central London. |
-| 1 | **Q1 · Find the heat from above** | Satellite view: roofs traced from aerial imagery; glowing points are real supermarkets, each a refrigeration plant rejecting heat. |
-| 2 | **Q1 · How much, and how sure** | Metered public buildings used to check the estimates, and Gate G1 at month 6. |
-| 3 | **Q1 · The heat beneath the streets** | Underground lines glow, and heat flows along the tunnels. Bunhill 2 is a working example. |
-| 4 | **Q2 · Which heat is worth harnessing** | A live ranking. Drag the *reach* slider: rings expand from each source, buildings within reach light up, and the top five sources re-rank. |
+| 0 | **Today** | A city that throws heat away. 3D buildings across Islington, central London. |
+| 1 | **Q1 · Find the heat from above** | Three passes over the aerial image: every roof in view, then roofs over 1,000 m², then refrigeration sites matched to the roof they sit in, with the roof area. Click a pass to step through. |
+| 2 | **Q1 · How much, and how sure** | Public buildings of the kind that hold energy certificates, used to test demand estimates, and Gate G1 at month 6. |
+| 3 | **Q1 · The heat beneath the streets** | Buildings fade, Underground lines and stations show, and a cross-section explains what sits below the street: heated basements, tunnels, a vent shaft and a borehole. |
+| 4 | **Q2 · Which heat is worth harnessing** | A live ranking. Drag the *reach* slider: buildings within reach of a source light up, sources re-rank, and sources with too little demand in reach are ruled out and stay dark. |
 | 5 | **Year 2 · Hong Kong** | Same method, reversed: rank hotels and hospitals that could reuse rejected heat for hot water. |
-| 6 | **The plan** | A 24-month Gantt chart with three gates. |
+| 6 | **The plan** | The kind of answer the project delivers, on the map, beside a 24-month plan with three gates and what comes out at each. |
 
 <table>
 <tr>
@@ -52,23 +52,35 @@ Year 1 answers both for one London district. Year 2 applies the same method to H
 
 ---
 
+## How the points on the map are chosen
+
+Nothing on the map is placed by hand except the Bunhill 2 marker.
+
+- **Roofs (step 1).** Every building footprint within 650 m of the centre of the view, from the OpenStreetMap building layer. "Large roofs" are footprints over 1,000 m². Counts are approximate, because footprints that cross a map-tile edge are counted in both tiles.
+- **Heat sources (steps 1, 4 and 6).** Every point tagged as a supermarket in OpenStreetMap within 750 m of the centre, with points closer than 90 m to each other merged. Each is matched to the footprint it falls inside, and that roof's area is shown.
+- **Public buildings (step 2).** Schools, colleges, hospitals, libraries and town halls in OpenStreetMap within 650 m. They stand in for buildings with Display Energy Certificates; the demo does not read the certificate register.
+- **Hong Kong (step 5).** Hotels and hospitals in OpenStreetMap within 750 m of the centre.
+- **Ranking (steps 4 to 6).** Each source is scored by the volume (footprint area times height) of the buildings within the chosen reach. A source scoring under half of the best one is shown as ruled out. That cut-off is illustrative.
+
+Supermarkets are the only source type shown, because the map tiles carry them reliably. Data centres and cold stores, which the project also covers, are not in this tile set.
+
 ## What is real and what is simplified
 
 **Real**
-- Buildings, footprints and heights, supermarkets, hotels, hospitals and Underground lines all come from OpenStreetMap, through OpenFreeMap vector tiles.
+- Buildings, footprints and heights, supermarkets, hotels, hospitals, Underground lines and stations all come from OpenStreetMap, through OpenFreeMap vector tiles.
 - Satellite imagery is from Esri World Imagery.
 - Every headline number on screen has a source (below).
 
 **Simplified, on purpose**
-- The live ranking uses **one proxy**: the building volume that lies within the chosen reach of each source. The full project ranks on all four tests (temperature, distance, timing, cost), with stated uncertainty bounds.
-- Each step shows only the nearest few sources, so the map stays readable. Marker positions are approximate.
+- The live ranking uses **one proxy**: the building volume that lies within the chosen reach of each source. The full project ranks on all four tests (temperature, distance, timing, cost), with stated uncertainty.
+- Step 1 uses map footprints and tagged supermarkets. In the project, sources come from detecting and sizing heat-rejection units in the imagery.
+- The cross-section in step 3 is a schematic and is not to scale.
 
 ## Sources for the numbers on screen
 
 | Figure | Source |
 |--------|--------|
 | 38 % of London's heat demand could come from secondary heat via heat networks | Greater London Authority, *London's Zero Carbon Energy Resource: Secondary Heat*, 2013 |
-| 20–35 °C data-centre waste heat, the grade planned for the Old Oak and Park Royal network | UK Department for Energy Security and Net Zero (DESNZ), 2023 |
 | 50–75 % of a London district's gas demand could be supported by shallow geothermal energy | Bidarmaghz, Choudhary et al., 2021 |
 | 31 % of Hong Kong's electricity goes to air conditioning | EMSD, Hong Kong Energy End-use Data, 2017 data year |
 | 462 MW Kai Tak District Cooling System | EMSD |
@@ -79,7 +91,7 @@ Year 1 answers both for one London district. Year 2 applies the same method to H
 
 - **One self-contained `index.html`** of about 0.9 MB. [MapLibre GL JS](https://maplibre.org/) 4.7 is bundled inline, so nothing has to be installed.
 - **Map data:** [OpenFreeMap](https://openfreemap.org/), with © OpenStreetMap contributors. **Imagery:** Esri, Maxar, Earthstar Geographics.
-- **Rendering:** `fill-extrusion` draws the 3D buildings. Animated line dashes show heat flow. A ripple filter (`distance ≤ r`, eased each frame) makes buildings light up outwards from each source.
+- **Rendering:** `fill-extrusion` draws the 3D buildings. Animated line dashes show heat flow. A ripple filter (`distance ≤ r`, eased each frame) makes buildings light up outwards from each source that is still in the ranking.
 - **Ranking:** the sources and buildings come from the vector tiles at runtime. Each source is scored by the building volume within the reach slider, and the top five are numbered on the map.
 
 Run it locally by opening `index.html` in a browser. It needs an internet connection for the map tiles.
