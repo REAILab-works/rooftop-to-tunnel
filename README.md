@@ -28,7 +28,7 @@ Year 1 answers both for one London district. Year 2 applies the same method to H
 | # | Step | What you see |
 |---|------|--------------|
 | 0 | **Today** | A city that throws heat away. 3D buildings across Islington, central London. |
-| 1 | **Q1 · Find the heat from above** | Three passes over the aerial image: every roof in view, then roofs over 1,000 m², then refrigeration sites matched to the roof they sit in, with the roof area. Click a pass to step through. |
+| 1 | **Q1 · Find the heat from above** | Three passes over the aerial image: every roof in view, then roofs over 1,000 m², then the sites already known to reject heat, matched to their roof, with the city's own estimate of how much. Click a pass to step through. |
 | 2 | **Q1 · How much, and how sure** | Public buildings of the kind that hold energy certificates, used to test demand estimates, and Gate G1 at month 6. |
 | 3 | **Q1 · The heat beneath the streets** | Buildings fade, Underground lines and stations show, and a cross-section explains what sits below the street: heated basements, tunnels, a vent shaft and a borehole. |
 | 4 | **Q2 · Which heat is worth harnessing** | A live ranking. Drag the *reach* slider: buildings within reach of a source light up, sources re-rank, and sources with too little demand in reach are ruled out and stay dark. |
@@ -57,23 +57,25 @@ Year 1 answers both for one London district. Year 2 applies the same method to H
 Nothing on the map is placed by hand except the Bunhill 2 marker.
 
 - **Roofs (step 1).** Every building footprint within 650 m of the centre of the view, from the OpenStreetMap building layer. "Large roofs" are footprints over 1,000 m². Counts are approximate, because footprints that cross a map-tile edge are counted in both tiles.
-- **Heat sources (steps 1, 4 and 6).** Every point tagged as a supermarket in OpenStreetMap within 750 m of the centre, with points closer than 90 m to each other merged. Each is matched to the footprint it falls inside, and that roof's area is shown.
+- **Heat sources (steps 1, 4 and 6).** The Greater London Authority's list of *potential waste heat supply sites*, read live from the public London Heat Map service: data centres, food retail and electricity transformers, each with the GLA's estimate of annual heat in GWh where one exists. Sites within about 1 km of the centre are shown, and each is matched to the building footprint it falls inside. If the service cannot be reached, the page falls back to supermarkets from OpenStreetMap.
+- **Heat networks (steps 3, 4 and 6).** The teal lines are existing district heat networks from the same London Heat Map service, including Bunhill Heat and Power.
 - **Public buildings (step 2).** Schools, colleges, hospitals, libraries and town halls in OpenStreetMap within 650 m. They stand in for buildings with Display Energy Certificates; the demo does not read the certificate register.
 - **Hong Kong (step 5).** Hotels and hospitals in OpenStreetMap within 750 m of the centre.
 - **Ranking (steps 4 to 6).** Each source is scored by the volume (footprint area times height) of the buildings within the chosen reach. A source scoring under half of the best one is shown as ruled out. That cut-off is illustrative.
 
-Supermarkets are the only source type shown, because the map tiles carry them reliably. Data centres and cold stores, which the project also covers, are not in this tile set.
+The London Heat Map describes its data as indicative and for general reference. The heat estimates are the GLA's, not results of this project.
 
 ## What is real and what is simplified
 
 **Real**
-- Buildings, footprints and heights, supermarkets, hotels, hospitals, Underground lines and stations all come from OpenStreetMap, through OpenFreeMap vector tiles.
+- Buildings, footprints and heights, hotels, hospitals, Underground lines and stations come from OpenStreetMap, through OpenFreeMap vector tiles.
+- Waste-heat sites, their heat estimates and the existing heat networks come from the Greater London Authority's London Heat Map.
 - Satellite imagery is from Esri World Imagery.
 - Every headline number on screen has a source (below).
 
 **Simplified, on purpose**
 - The live ranking uses **one proxy**: the building volume that lies within the chosen reach of each source. The full project ranks on all four tests (temperature, distance, timing, cost), with stated uncertainty.
-- Step 1 uses map footprints and tagged supermarkets. In the project, sources come from detecting and sizing heat-rejection units in the imagery.
+- Step 1 uses map footprints and the GLA's list of known sites. In the project, sources are detected and sized from the imagery, then checked against that list.
 - The cross-section in step 3 is a schematic and is not to scale.
 
 ## Sources for the numbers on screen
@@ -88,7 +90,7 @@ Supermarkets are the only source type shown, because the map tiles carry them re
 ## How it is built
 
 - **One self-contained `index.html`** of about 0.9 MB. [MapLibre GL JS](https://maplibre.org/) 4.7 is bundled inline, so nothing has to be installed.
-- **Map data:** [OpenFreeMap](https://openfreemap.org/), with © OpenStreetMap contributors. **Imagery:** Esri, Maxar, Earthstar Geographics.
+- **Map data:** [OpenFreeMap](https://openfreemap.org/), with © OpenStreetMap contributors. **Imagery:** Esri, Maxar, Earthstar Geographics. **Heat sites and networks:** Greater London Authority, [London Heat Map](https://apps.london.gov.uk/heatmap/).
 - **Rendering:** `fill-extrusion` draws the 3D buildings. Animated line dashes show heat flow. A ripple filter (`distance ≤ r`, eased each frame) makes buildings light up outwards from each source that is still in the ranking.
 - **Ranking:** the sources and buildings come from the vector tiles at runtime. Each source is scored by the building volume within the reach slider, and the top five are numbered on the map.
 
